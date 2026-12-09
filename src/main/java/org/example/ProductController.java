@@ -22,7 +22,7 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable("id") Long id){
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
 
     @PostMapping("/products")

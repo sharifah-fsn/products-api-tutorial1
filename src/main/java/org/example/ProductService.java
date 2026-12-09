@@ -23,11 +23,13 @@ public class ProductService {
         return repository.save(product);
     }
 
-    public Optional<Product> getProductById(Long id){
-        return repository.findById(id);
+    public  Product getProductById(Long id){
+        return repository.findById(id)
+                .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     public void deleteProduct(Long id){
+        getProductById(id);          // throws 404 if it is not there
         repository.delete(id);
     }
 
